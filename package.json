@@ -13,11 +13,11 @@
     "google",
     "deepseek"
   ],
-  "author": "PT Koding Kreasi Indonesia",
+  "author": "Wahyudi Chrisdianto <hi@kaiyu.dev> (https://kaiyu.dev)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kodingkreasindo/sumopod-pi.git"
+    "url": "git+https://github.com/wahyudichrisdianto/sumopod-pi.git"
   },
   "peerDependencies": {
     "@mariozechner/pi-coding-agent": "*"

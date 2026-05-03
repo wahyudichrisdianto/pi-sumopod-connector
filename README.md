@@ -107,11 +107,12 @@ Run `pi update --extensions` to refresh package installation.
 
 ## License
 
-MIT — PT Koding Kreasi Indonesia
+MIT — Wahyudi Chrisdianto
 
 ## Links
 
 - [SumoPod AI](https://ai.sumopod.com)
 - [Pi coding agent](https://pi.dev)
 - [Pi package gallery](https://pi.dev/packages)
-- [Report an issue](https://github.com/kodingkreasindo/sumopod-pi/issues)
+- [My website](https://kaiyu.dev)
+- [Report an issue](https://github.com/wahyudichrisdianto/sumopod-pi/issues)
