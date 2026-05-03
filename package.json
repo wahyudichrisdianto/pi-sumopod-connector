@@ -24,7 +24,7 @@
   },
   "pi": {
     "extensions": [
-      "./extensions"
+      "./extensions/sumopod.ts"
     ],
     "image": "https://ai.sumopod.com/assets/pi-package-preview.png"
   },
