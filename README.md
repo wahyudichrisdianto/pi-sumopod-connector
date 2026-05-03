@@ -1,121 +1,293 @@
 # pi-sumopod-connector
 
-> SumoPod AI models for Pi coding agent — one-command setup for all SumoPod models.
+> SumoPod AI models for Pi coding agent — one command, 52 models.
 
-## Overview
+`pi-sumopod-connector` bridges [SumoPod AI](https://ai.sumopod.com) with the [Pi coding agent](https://pi.dev). SumoPod is an Indonesian PaaS that provides OpenAI-compatible access to 52 frontier AI models — Anthropic, OpenAI, Google Gemini, DeepSeek, Kimi, Qwen, Mimo, and more. This package registers them all as a first-class Pi provider with correct pricing metadata, context windows, and streaming support.
 
-`pi-sumopod-connector` bridges [SumoPod AI](https://ai.sumopod.com) with [Pi coding agent](https://pi.dev). One install command makes every SumoPod model available inside Pi with correct pricing metadata, context-window sizes, and streaming support.
+---
 
-## Prerequisites
-
-- [Pi coding agent](https://pi.dev) installed
-- SumoPod API key (free to get at [ai.sumopod.com](https://ai.sumopod.com))
-
-## Quick Start
+## Install
 
 ```bash
-# 1. Install the package
 pi install npm:pi-sumopod-connector
+```
 
-# 2. Get your SumoPod API key
-#    → https://ai.sumopod.com → AI tab → API Keys → Create key
+Pi discovers the extension automatically. No config files, no TypeScript.
 
-# 3. Set the API key inside Pi
+---
+
+## Set Your API Key
+
+Get a key at [ai.sumopod.com](https://ai.sumopod.com) → **AI** tab → **API Keys** → Create key.
+
+### Inside Pi (recommended)
+
+```
 /sumopod-key sk-xxxx
+```
 
-# 4. Select SumoPod in Pi
+This saves the key to Pi's `auth.json` and activates it immediately. No restart needed.
+
+To type the key interactively instead of pasting it in the chat:
+
+```
+/sumopod-key
+```
+→ *Enter your SumoPod API Key: <kbd>sk-...</kbd>*
+
+### Environment variable
+
+If you prefer `SUMOPOD_API_KEY` in your shell:
+
+```bash
+export SUMOPOD_API_KEY=sk-xxxx        # add to ~/.zshrc or ~/.bashrc
+```
+
+The key is stored in `~/.pi/agent/auth.json` under the `sumopod` entry. Pi reads it automatically on startup.
+
+---
+
+## Switch to SumoPod
+
+```
 /provider sumopod
 ```
 
-## Model Catalogue
+After switching, all requests route through SumoPod at SumoPod prices. Pi's cost tracker shows spending automatically.
 
-All SumoPod models are available after install. Key highlights:
+---
 
-| Tier | Models | Price Range |
-|------|--------|-------------|
-| **Free** | Nemotron 3 Nano 30B, GPT-OSS 20B, Qwen3 30B | $0.00 |
-| **Budget** | Gemini 2.0 Flash, GPT-4.1 Nano, DeepSeek V4 Flash | $0.10–$0.28/1M |
-| **Standard** | GPT-4o Mini, Claude Haiku 4.5, Gemini 2.5 Flash | $0.15–$3.50/1M |
-| **Premium** | Claude Opus 4.6, GPT-5.2, Gemini 3 Pro | $1.75–$25.00/1M |
-
-For the full catalogue and current pricing, see [ai.sumopod.com](https://ai.sumopod.com).
-
-## Available Models
-
-### Anthropic
-- `claude-opus-4-6` — Claude Opus 4.6 (reasoning, 1M context)
-- `claude-sonnet-4-6` — Claude Sonnet 4.6 (1M context)
-- `claude-haiku-4-5` — Claude Haiku 4.5 (30% off)
-
-### OpenAI
-- `gpt-5.2` / `gpt-5.2-codex` — GPT-5.2 (272K context)
-- `gpt-5` / `gpt-5-mini` — GPT-5 series
-- `gpt-4o` / `gpt-4o-mini` — GPT-4o series
-- `gpt-4.1` / `gpt-4.1-nano` — GPT-4.1 series
-
-### Google
-- `gemini/gemini-3-pro-preview` — Gemini 3 Pro (reasoning)
-- `gemini/gemini-2.5-flash` — Gemini 2.5 Flash
-- `gemini/gemini-2.0-flash` — Gemini 2.0 Flash
-
-### DeepSeek
-- `deepseek-v4-flash` — DeepSeek V4 Flash
-- `deepseek-v4-pro` — DeepSeek V4 Pro (75% off)
-
-### Other Providers
-- `kimi-k2-5-260127` — Kimi K2.5 (BytePlus)
-- `qwen3.6-plus` — Qwen 3.6 Plus (50% off)
-- `mimo-v2.5-pro` — Mimo V2.5 Pro (70% off)
-- `glm-5` — GLM-5 (90% off until Apr 2027)
-
-### Free Tier (until May 8, 2026)
-- `nvidia/nemotron-3-nano-30b` — Nemotron 3 Nano 30B
-- `openai/gpt-oss-20b` — GPT-OSS 20B
-- `qwen/qwen3-30b-a3b-instruct-2507` — Qwen3 30B
-
-## Usage in Pi
+## Pick a Model
 
 ```
-# Switch to SumoPod provider
-/provider sumopod
+/model gpt-5.2
+/model claude-sonnet-4-6
+/model gemini/gemini-2.5-flash
+```
 
-# Use a specific model
-/model gpt-5.2          # then pick from sumopod list
+Or qualify the provider to avoid switching:
 
-# Or combine
-/model sumopod:gpt-5.2
+```
+/model sumopod:deepseek-v4-pro
+```
 
-# List all available providers
+List available providers:
+
+```
 /provider list
 ```
 
-## Troubleshooting
+---
 
-### "SUMOPOD_API_KEY is not set"
-Make sure the environment variable is exported before starting Pi:
+## 52 Models
 
-```bash
-export SUMOPOD_API_KEY=sk-xxxx
-pi
+### OpenAI — 15 models
+
+| Model ID | Context | Input $/1M | Output $/1M |
+|----------|---------|------------|-------------|
+| `gpt-5.2` | 272K | $1.75 | $14.00 |
+| `gpt-5.2-codex` | 272K | $1.75 | $14.00 |
+| `gpt-5.1` | 272K | $1.25 | $10.00 |
+| `gpt-5.1-codex` | 272K | $1.25 | $10.00 |
+| `gpt-5.1-codex-mini` | 272K | $0.25 | $2.00 |
+| `gpt-5` | 272K | $1.25 | $10.00 |
+| `gpt-5-mini` | 272K | $0.25 | $2.00 |
+| `gpt-5-nano` | 272K | $0.05 | $0.40 |
+| `gpt-4o` | 128K | $2.50 | $10.00 |
+| `gpt-4o-mini` | 128K | $0.15 | $0.60 |
+| `gpt-4.1` | 1,047K | $2.00 | $8.00 |
+| `gpt-4.1-mini` | 1,047K | $0.40 | $1.60 |
+| `gpt-4.1-nano` | 1,047K | $0.10 | $0.40 |
+| `text-embedding-3-large` | 8,191 | $0.13 | — |
+| `text-embedding-3-small` | 8,191 | $0.02 | — |
+
+### Anthropic — 3 models
+
+| Model ID | Context | Input $/1M | Output $/1M |
+|----------|---------|------------|-------------|
+| `claude-opus-4-6` | 1,000K | $5.00 | $25.00 |
+| `claude-sonnet-4-6` | 1,000K | $3.00 | $15.00 |
+| `claude-haiku-4-5` ·30% off | 200K | $0.70 | $3.50 |
+
+### Google Gemini — 9 models
+
+| Model ID | Context | Input $/1M | Output $/1M |
+|----------|---------|------------|-------------|
+| `gemini/gemini-3.1-pro-preview` | 1,048K | $2.00 | $12.00 |
+| `gemini/gemini-3-pro-preview` | 1,048K | $2.00 | $12.00 |
+| `gemini/gemini-3.1-flash-lite-preview` | 1,048K | $0.25 | $1.50 |
+| `gemini/gemini-3-flash-preview` | 1,048K | $0.50 | $3.00 |
+| `gemini/gemini-2.5-pro` | 1,048K | $1.25 | $10.00 |
+| `gemini/gemini-2.5-flash` | 1,048K | $0.30 | $2.50 |
+| `gemini/gemini-2.5-flash-lite` | 1,048K | $0.10 | $0.40 |
+| `gemini/gemini-2.0-flash` | 1,048K | $0.10 | $0.40 |
+| `gemini/gemini-2.0-flash-lite` | 1,048K | $0.07 | $0.30 |
+
+### DeepSeek — 3 models
+
+| Model ID | Context | Input $/1M | Output $/1M |
+|----------|---------|------------|-------------|
+| `deepseek-v4-flash` | 1,000K | $0.14 | $0.28 |
+| `deepseek-v4-pro` ·75% off | 1,000K | $0.43 | $0.87 |
+| `deepseek-v3-2` | 96K | $0.28 | $0.42 |
+
+### BytePlus — 6 models
+
+| Model ID | Context | Input $/1M | Output $/1M |
+|----------|---------|------------|-------------|
+| `kimi-k2-5-260127` | 256K | $0.60 | $3.00 |
+| `seed-2-0-pro` ·50% off | 256K | $0.25 | $1.50 |
+| `seed-2-0-code` ·50% off | 256K | $0.25 | $1.50 |
+| `seed-2-0-lite` ·50% off | 256K | $0.13 | $1.00 |
+| `seed-2-0-mini` ·50% off | 256K | $0.05 | $0.20 |
+| `glm-4-7` | 200K | $0.60 | $2.20 |
+
+### Alibaba / Qwen — 2 models
+
+| Model ID | Context | Input $/1M | Output $/1M |
+|----------|---------|------------|-------------|
+| `qwen3.6-plus` ·50% off | 991K | $0.25 | $1.50 |
+| `qwen3.6-flash` ·50% off | 991K | $0.13 | $0.75 |
+
+### Mimo — 5 models
+
+| Model ID | Context | Input $/1M | Output $/1M |
+|----------|---------|------------|-------------|
+| `mimo-v2.5-pro` ·70% off | 1,050K | $0.30 | $0.90 |
+| `mimo-v2.5` ·70% off | 1,050K | $0.12 | $0.60 |
+| `mimo-v2-pro` ·70% off | 262K | $0.30 | $0.90 |
+| `mimo-v2-omni` ·70% off | 262K | $0.12 | $0.60 |
+| `mimo-v2-flash` | 262K | $0.10 | $0.30 |
+
+### Moonshot — 1 model
+
+| Model ID | Context | Input $/1M | Output $/1M |
+|----------|---------|------------|-------------|
+| `kimi-k2.6` ·90% off | 262K | $0.08 | $0.35 |
+
+### MiniMax — 1 model
+
+| Model ID | Context | Input $/1M | Output $/1M |
+|----------|---------|------------|-------------|
+| `MiniMax-M2.7-highspeed` ·90% off | 204K | $0.01 | $0.30 |
+
+### Z.ai / GLM — 3 models
+
+| Model ID | Context | Input $/1M | Output $/1M |
+|----------|---------|------------|-------------|
+| `glm-5.1` ·90% off | 200K | $0.10 | $0.32 |
+| `glm-5` ·90% off | 200K | $0.10 | $0.32 |
+| `glm-5-turbo` ·90% off | 200K | $0.10 | $0.32 |
+
+### Cloudeka — 4 models ·FREE
+
+| Model ID | Context |
+|----------|---------|
+| `nvidia/nemotron-3-nano-30b` | 128K |
+| `openai/gpt-oss-20b` | 131K |
+| `qwen/qwen3-30b-a3b-instruct-2507` | 262K |
+| `zai/glm-4.7-fp8` | 200K |
+
+> Free tier end dates vary. Check [ai.sumopod.com](https://ai.sumopod.com) for current pricing.
+
+---
+
+## Reasoning Models
+
+Models with `reasoning: true` support extended thinking:
+
+| Model | Thinking levels |
+|-------|-----------------|
+| `claude-opus-4-6` | minimal–xhigh |
+| `gemini/gemini-3.1-pro-preview` | minimal–xhigh |
+| `gemini/gemini-3-pro-preview` | minimal–xhigh |
+| `gemini/gemini-2.5-pro` | minimal–xhigh |
+| `deepseek-v4-pro` | minimal–xhigh |
+
+To set thinking level:
+
+```
+/thinking high
 ```
 
+---
+
+## Image Input
+
+These models accept images (`input: ["text", "image"]`):
+
+`claude-opus-4-6`, `claude-sonnet-4-6`, `claude-haiku-4-5`, all Gemini models, all GPT-5.x, `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, `gpt-4.1-mini`, `kimi-k2-5-260127`, `kimi-k2.6`
+
+---
+
+## Streaming
+
+All models use `openai-completions` — full streaming out of the box. No custom stream handler needed.
+
+---
+
+## Troubleshooting
+
+### SUMOPOD_API_KEY is not set
+
+```
+/sumopod-key sk-xxxx
+```
+
+This writes to `~/.pi/agent/auth.json`. If Pi still complains, verify:
+
+```bash
+cat ~/.pi/agent/auth.json | grep sumopod
+```
+
+Should show: `"sumopod": { "type": "api_key", "key": "sk-xxxx" }`
+
 ### Models not appearing
-Run `pi update --extensions` to refresh package installation.
+
+```bash
+pi update --extensions
+```
+
+Then inside Pi:
+
+```
+/provider list
+```
+
+### Provider not found after install
+
+Make sure `pi install` succeeded. Check:
+
+```bash
+pi list | grep sumopod
+```
+
+Or reinstall:
+
+```bash
+pi remove npm:pi-sumopod-connector
+pi install npm:pi-sumopod-connector
+```
+
+---
 
 ## Security
 
-- API key is read from the `SUMOPOD_API_KEY` environment variable
-- Key is never logged, stored in code, or committed to the repository
-- Review the source code before installing any third-party package
+- API key stored in `~/.pi/agent/auth.json` (chmod 600)
+- Never logged or committed to source
+- `/sumopod-key` redacts the key from display
+- Ask SumoPod to set a budget limit on your API key
+
+---
 
 ## License
 
-MIT — Wahyudi Chrisdianto
+MIT — [Wahyudi Chrisdianto](https://kaiyu.dev)
 
 ## Links
 
-- [SumoPod AI](https://ai.sumopod.com)
-- [Pi coding agent](https://pi.dev)
+- [SumoPod AI](https://ai.sumopod.com) — get your API key
+- [Pi coding agent](https://pi.dev) — the agent
 - [Pi package gallery](https://pi.dev/packages)
-- [My website](https://kaiyu.dev)
+- [GitHub repo](https://github.com/wahyudichrisdianto/pi-sumopod-connector)
 - [Report an issue](https://github.com/wahyudichrisdianto/pi-sumopod-connector/issues)
