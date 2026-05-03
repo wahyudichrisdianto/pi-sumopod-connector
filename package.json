@@ -1,0 +1,34 @@
+{
+  "name": "sumopod-pi",
+  "version": "1.0.0",
+  "description": "SumoPod AI models for Pi coding agent - One-command setup for all SumoPod models",
+  "main": "extensions/sumopod.js",
+  "keywords": [
+    "pi-package",
+    "sumopod",
+    "ai",
+    "llm",
+    "anthropic",
+    "openai",
+    "google",
+    "deepseek"
+  ],
+  "author": "PT Koding Kreasi Indonesia",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kodingkreasindo/sumopod-pi.git"
+  },
+  "peerDependencies": {
+    "@mariozechner/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ],
+    "image": "https://ai.sumopod.com/assets/pi-package-preview.png"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

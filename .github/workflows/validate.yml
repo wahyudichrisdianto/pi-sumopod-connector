@@ -1,0 +1,36 @@
+name: Validate Package
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
+      - name: Validate package.json
+        run: |
+          node -e "
+            const pkg = require('./package.json');
+            const required = ['name', 'version', 'keywords', 'peerDependencies', 'pi'];
+            required.forEach(k => {
+              if (!pkg[k]) throw new Error('Missing: ' + k);
+            });
+            if (!pkg.keywords.includes('pi-package')) {
+              throw new Error('Missing pi-package keyword');
+            }
+            console.log('✓ package.json valid');
+          "
