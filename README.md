@@ -1,10 +1,10 @@
-# sumopod-pi
+# pi-sumopod-connector
 
 > SumoPod AI models for Pi coding agent — one-command setup for all SumoPod models.
 
 ## Overview
 
-`sumopod-pi` bridges [SumoPod AI](https://ai.sumopod.com) with [Pi coding agent](https://pi.dev). One install command makes every SumoPod model available inside Pi with correct pricing metadata, context-window sizes, and streaming support.
+`pi-sumopod-connector` bridges [SumoPod AI](https://ai.sumopod.com) with [Pi coding agent](https://pi.dev). One install command makes every SumoPod model available inside Pi with correct pricing metadata, context-window sizes, and streaming support.
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@
 
 ```bash
 # 1. Install the package
-pi install npm:sumopod-pi
+pi install npm:pi-sumopod-connector
 
 # 2. Get your SumoPod API key
 #    → https://ai.sumopod.com → AI tab → API Keys → Create key
@@ -118,4 +118,4 @@ MIT — Wahyudi Chrisdianto
 - [Pi coding agent](https://pi.dev)
 - [Pi package gallery](https://pi.dev/packages)
 - [My website](https://kaiyu.dev)
-- [Report an issue](https://github.com/wahyudichrisdianto/sumopod-pi/issues)
+- [Report an issue](https://github.com/wahyudichrisdianto/pi-sumopod-connector/issues)
