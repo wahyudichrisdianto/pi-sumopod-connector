@@ -14,17 +14,17 @@
 ## Quick Start
 
 ```bash
-# 1. Get your SumoPod API key
-#    → https://ai.sumopod.com → AI tab → API Keys → Create key
-
-# 2. Set the API key as an environment variable
-export SUMOPOD_API_KEY=sk-xxxx     # add this to ~/.bashrc or ~/.zshrc for persistence
-
-# 3. Install the package
+# 1. Install the package
 pi install npm:sumopod-pi
 
+# 2. Get your SumoPod API key
+#    → https://ai.sumopod.com → AI tab → API Keys → Create key
+
+# 3. Set the API key inside Pi
+/sumopod-key sk-xxxx
+
 # 4. Select SumoPod in Pi
-#    Use /model or /provider command inside Pi to switch to "sumopod"
+/provider sumopod
 ```
 
 ## Model Catalogue
@@ -77,13 +77,16 @@ For the full catalogue and current pricing, see [ai.sumopod.com](https://ai.sumo
 
 ```
 # Switch to SumoPod provider
-/model sumopod          # or use the model picker
+/provider sumopod
 
 # Use a specific model
+/model gpt-5.2          # then pick from sumopod list
+
+# Or combine
 /model sumopod:gpt-5.2
 
-# Check available models
-/list-models sumopod
+# List all available providers
+/provider list
 ```
 
 ## Troubleshooting

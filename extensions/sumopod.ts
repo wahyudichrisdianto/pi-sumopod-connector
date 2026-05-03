@@ -1,19 +1,47 @@
 import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
 import { SUMOPOD_MODELS } from "./models";
+import { setSumopodApiKey } from "./api-key";
 
 /**
  * SumoPod AI provider registration for Pi coding agent.
  *
- * SumoPod (ai.sumopod.com) is an Indonesian PaaS by PT Koding Kreasi Indonesia
- * that provides OpenAI-compatible access to frontier AI models.
+ * SumoPod (ai.sumopod.com) provides OpenAI-compatible access to frontier AI models.
  *
  * Setup:
  *   1. Get API key: https://ai.sumopod.com → AI tab → API Keys
- *   2. Set env var: export SUMOPOD_API_KEY=sk-xxxx
- *   3. Install:   pi install npm:sumopod-pi
- *   4. Select "sumopod" provider in Pi
+ *   2. Set API key: /sumopod-key <your-api-key>
+ *   3. Select "sumopod" provider in Pi
  */
 export default function (pi: ExtensionAPI): void {
+  // Register /sumopod-key command for easy API key setup
+  pi.registerCommand("sumopod-key", {
+    description: "Set your SumoPod API key",
+    handler: async (args: string, ctx) => {
+      if (!ctx.hasUI) {
+        ctx.ui.notify("This command requires interactive mode", "error");
+        return;
+      }
+
+      // If no args provided, prompt for the key
+      let apiKey = args.trim();
+      if (!apiKey) {
+        apiKey = (await ctx.ui.input(
+          "Enter your SumoPod API Key",
+          "sk-..."
+        )) ?? "";
+      }
+
+      if (!apiKey) {
+        ctx.ui.notify("No API key provided", "warning");
+        return;
+      }
+
+      await setSumopodApiKey(apiKey);
+      ctx.ui.notify("SumoPod API key saved! Restart Pi to apply.", "info");
+    },
+  });
+
+  // Register SumoPod provider
   pi.registerProvider("sumopod", {
     name: "SumoPod",
     baseUrl: "https://ai.sumopod.com/v1",
