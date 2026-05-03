@@ -36,7 +36,7 @@ export default function (pi: ExtensionAPI): void {
         return;
       }
 
-      await setSumopodApiKey(apiKey);
+      setSumopodApiKey(apiKey);
       ctx.ui.notify("SumoPod API key saved! Restart Pi to apply.", "info");
     },
   });

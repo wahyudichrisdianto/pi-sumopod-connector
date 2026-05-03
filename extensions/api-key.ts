@@ -1,34 +1,34 @@
-import { writeFileSync, readFileSync, existsSync, mkdirSync } from "fs";
+import { writeFileSync, readFileSync, existsSync, mkdirSync, chmodSync } from "fs";
 import { homedir } from "os";
 import { join } from "path";
 
-const ENV_FILE = join(homedir(), ".pi", "agent", ".env");
+const AUTH_JSON = join(homedir(), ".pi", "agent", "auth.json");
 
 /**
- * Save SumoPod API key to Pi's .env file.
- * The key will be available as SUMOPOD_API_KEY environment variable.
+ * Save SumoPod API key to Pi's auth.json.
+ *
+ * Pi reads auth.json for provider credentials via AuthStorage.getApiKey().
+ * Format: { "sumopod": { "type": "api_key", "key": "sk-xxx" } }
  */
-export async function setSumopodApiKey(apiKey: string): Promise<void> {
-  // Ensure directory exists
+export function setSumopodApiKey(apiKey: string): void {
   const dir = join(homedir(), ".pi", "agent");
   if (!existsSync(dir)) {
-    mkdirSync(dir, { recursive: true });
+    mkdirSync(dir, { recursive: true, mode: 0o700 });
   }
 
-  let envContent = "";
-  if (existsSync(ENV_FILE)) {
-    envContent = readFileSync(ENV_FILE, "utf-8");
+  // Read existing auth.json (preserve other providers)
+  let data: Record<string, unknown> = {};
+  if (existsSync(AUTH_JSON)) {
+    try {
+      data = JSON.parse(readFileSync(AUTH_JSON, "utf-8"));
+    } catch {
+      // Malformed — don't overwrite, bail out
+      throw new Error(`auth.json is malformed. Fix it manually at: ${AUTH_JSON}`);
+    }
   }
 
-  // Remove existing SUMOPOD_API_KEY line(s)
-  envContent = envContent
-    .split("\n")
-    .filter((line) => !line.startsWith("SUMOPOD_API_KEY="))
-    .join("\n")
-    .trim();
+  data["sumopod"] = { type: "api_key", key: apiKey };
 
-  // Append new key
-  envContent += `\nSUMOPOD_API_KEY=${apiKey}\n`;
-
-  writeFileSync(ENV_FILE, envContent, "utf-8");
+  writeFileSync(AUTH_JSON, JSON.stringify(data, null, 2), { encoding: "utf-8", mode: 0o600 });
+  try { chmodSync(AUTH_JSON, 0o600); } catch { /* best-effort on Windows */ }
 }

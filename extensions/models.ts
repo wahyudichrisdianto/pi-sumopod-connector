@@ -169,7 +169,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
     reasoning: false,
     input: ["text"],
     cost: { input: 0.25, output: 1.5, cacheRead: 0, cacheWrite: 0 },
-    contextWindow: 128000,
+    contextWindow: 32768,  // context not specified by SumoPod; conservative default
     maxTokens: 8192,
   },
 
