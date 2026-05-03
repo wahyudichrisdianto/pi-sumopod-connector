@@ -37,7 +37,18 @@ export default function (pi: ExtensionAPI): void {
       }
 
       setSumopodApiKey(apiKey);
-      ctx.ui.notify("SumoPod API key saved! Restart Pi to apply.", "info");
+
+      // Re-register with literal key so current session works immediately
+      pi.registerProvider("sumopod", {
+        name: "SumoPod",
+        baseUrl: "https://ai.sumopod.com/v1",
+        apiKey,
+        authHeader: true,
+        api: "openai-completions",
+        models: SUMOPOD_MODELS,
+      });
+
+      ctx.ui.notify("SumoPod API key saved and active!", "info");
     },
   });
 
