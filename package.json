@@ -1,6 +1,6 @@
 {
   "name": "sumopod-pi",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "SumoPod AI models for Pi coding agent - One-command setup for all SumoPod models",
   "type": "module",
   "keywords": [
