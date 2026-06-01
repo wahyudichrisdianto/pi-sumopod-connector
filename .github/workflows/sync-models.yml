@@ -1,0 +1,44 @@
+name: Sync Model Catalogue
+
+# Regenerates extensions/models.ts from SumoPod's public catalogue endpoints
+# and commits the result to main when it changes. publish.yml only fires on
+# v* tags, so this never republishes to npm on its own — cut a release tag to
+# ship a synced catalogue.
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # daily at 06:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Regenerate catalogue
+        run: node scripts/sync-models.mjs
+
+      - name: Type-check generated file
+        run: |
+          npm install
+          npx tsc --noEmit
+
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain extensions/models.ts)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add extensions/models.ts
+            git commit -m "chore: sync SumoPod model catalogue"
+            git push
+          else
+            echo "Catalogue already up to date."
+          fi

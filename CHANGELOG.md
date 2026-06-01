@@ -23,6 +23,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Free tier models (Nemotron, GPT-OSS, Qwen3) until May 8, 2026
 - Discount pricing for Claude Haiku (30%), DeepSeek V4 Pro (75%), Mimo (70%), Qwen 3.6 Plus (50%), GLM-5 (90%)
 
+## [1.2.0] — 2026-06-01
+
+### Added
+- `scripts/sync-models.mjs` — regenerates `extensions/models.ts` from SumoPod's public catalogue endpoints (`api-gate.sumopod.com/webhook/sumopod/ai/{models,model-discounts}` + `ai.sumopod.com/public/model_hub`). Run with `npm run sync-models`.
+- `.github/workflows/sync-models.yml` — daily cron that regenerates the catalogue and auto-commits changes to `main`.
+
+### Changed
+- Model catalogue is now auto-generated from SumoPod (no more hand-editing). Resynced to the live list: added Claude Opus 4.7/4.8, GPT-5.3/5.4 family, Gemini 3.1 Flash Lite & 3.5 Flash, Gemma 4 31B, Qwen 3.6 27B, Qwen 3.7 Max, MiniMax M3; dropped models SumoPod no longer serves (Cloudeka free tier, Kimi K2.5, Mimo V2 variants, Gemini 2.0). Discount badges now include expiry dates; `reasoning`/`input` flags now sourced from SumoPod's model metadata.
+- `registerProvider` now passes `apiKey: "$SUMOPOD_API_KEY"` (explicit env-var reference) — fixes Pi's legacy env-var deprecation warning.
+
 ### Provider Details
 - Provider ID: `sumopod`
 - API Base URL: `https://ai.sumopod.com/v1`

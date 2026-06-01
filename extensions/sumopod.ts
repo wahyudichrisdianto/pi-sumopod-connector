@@ -56,7 +56,7 @@ export default function (pi: ExtensionAPI): void {
   pi.registerProvider("sumopod", {
     name: "SumoPod",
     baseUrl: "https://ai.sumopod.com/v1",
-    apiKey: "SUMOPOD_API_KEY",
+    apiKey: "$SUMOPOD_API_KEY",
     authHeader: true,
     api: "openai-completions",
     models: SUMOPOD_MODELS,

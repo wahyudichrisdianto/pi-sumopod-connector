@@ -47,10 +47,10 @@ The key is stored in `~/.pi/agent/auth.json` under the `sumopod` entry. Pi reads
 
 ---
 
-## Switch to SumoPod
+## Switch to SumoPod model
 
 ```
-/provider sumopod
+/model [pick a model] (makesure [sumopod] option exist)
 ```
 
 After switching, all requests route through SumoPod at SumoPod prices. Pi's cost tracker shows spending automatically.
@@ -71,15 +71,12 @@ Or qualify the provider to avoid switching:
 /model sumopod:deepseek-v4-pro
 ```
 
-List available providers:
-
-```
-/provider list
-```
 
 ---
 
-## 52 Models
+## Models
+
+> The table below is illustrative and may lag. **`extensions/models.ts` is the source of truth** — it is auto-generated from SumoPod's live catalogue (see [Updating the catalogue](#updating-the-catalogue)).
 
 ### OpenAI — 15 models
 
@@ -226,6 +223,24 @@ All models use `openai-completions` — full streaming out of the box. No custom
 
 ---
 
+## Updating the catalogue
+
+The model list, prices, context windows, and discount badges are generated from SumoPod's own public endpoints — no hand-editing required.
+
+```bash
+npm run sync-models      # rewrites extensions/models.ts
+```
+
+A daily GitHub Action (`.github/workflows/sync-models.yml`) runs the same script and auto-commits any change to `main`. Publishing to npm still uses the normal release flow (push a `v*` tag), so review the commit before tagging.
+
+Sources (all public, no auth):
+
+- `api-gate.sumopod.com/webhook/sumopod/ai/models` — model list, vendor, context, effective price
+- `api-gate.sumopod.com/webhook/sumopod/ai/model-discounts` — discount % and expiry
+- `ai.sumopod.com/public/model_hub` — `reasoning` / image-input flags
+
+---
+
 ## Troubleshooting
 
 ### SUMOPOD_API_KEY is not set
@@ -251,7 +266,7 @@ pi update --extensions
 Then inside Pi:
 
 ```
-/provider list
+/model
 ```
 
 ### Provider not found after install

@@ -1,3 +1,7 @@
 .github/
 outputs/
+scripts/
 tsconfig.json
+.omc/
+.pi/
+AGENTS.md

@@ -1,8 +1,11 @@
 {
   "name": "pi-sumopod-connector",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "SumoPod AI models for Pi coding agent - One-command setup for all SumoPod models",
   "type": "module",
+  "scripts": {
+    "sync-models": "node scripts/sync-models.mjs"
+  },
   "keywords": [
     "pi-package",
     "sumopod",
