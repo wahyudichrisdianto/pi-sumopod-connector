@@ -4,6 +4,17 @@ All notable changes to `pi-sumopod-connector` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.2.2] — 2026-06-01
+
+### Fixed
+- **`/thinking` now works for the aggregated non-OpenAI upstreams.** A live probe of SumoPod's LiteLLM proxy (`scripts/probe-thinking.mjs`) showed these models need their **native** thinking param, not OpenAI `reasoning_effort`:
+  - GLM-5 / GLM-5.1 / GLM-5-turbo, Qwen 3.6 Flash / Qwen 3.7 Max, Kimi K2.6 → controlled by `enable_thinking` → `compat.thinkingFormat: "qwen"`.
+  - Mimo V2.5 / V2.5 Pro → controlled by `chat_template_kwargs.enable_thinking` → `compat.thinkingFormat: "qwen-chat-template"`.
+- **Corrected reasoning flags.** The probe confirmed nearly every SumoPod chat model reasons; only the GPT-4o/4.1 class and embeddings don't. `deepseek-v3-2` is reasoning again (controllable via `reasoning_effort`); models that reason always-on (DeepSeek V4, Seed 2.0, GLM-4.7, Qwen 3.6 27B, Gemma 4, MiniMax) stay `reasoning:true` with the default `reasoning_effort` path.
+
+### Removed
+- Provider-level `compat` from `registerProvider` — redundant (pi auto-detects `supportsReasoningEffort` for the `sumopod` provider) and not part of the `ProviderConfig` type. Per-model `compat.thinkingFormat` (valid on `ProviderModelConfig`) now carries the format.
+
 ## [1.2.1] — 2026-06-01
 
 ### Fixed

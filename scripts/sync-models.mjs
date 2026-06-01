@@ -55,6 +55,37 @@ const MAXTOK_BY_PROVIDER = {
 };
 const DEFAULT_MAXTOK = 8192;
 
+// ── Thinking / reasoning ─────────────────────────────────────────────────────
+// Derived from a LIVE probe (scripts/probe-thinking.mjs) against SumoPod's
+// LiteLLM proxy: for each model we sent enabled/disabled variants of every
+// candidate param and watched reasoning_content / reasoning_tokens.
+//
+// Findings: nearly every SumoPod chat model reasons. Only the GPT-4 class and
+// embeddings do not. The control param differs per upstream:
+//   - default (omitted)        → OpenAI-style `reasoning_effort` (claude, gpt-5*,
+//                                 gemini, deepseek-v3.2/v4, qwen3.6-plus, …)
+//   - "qwen"                   → top-level `enable_thinking` boolean
+//   - "qwen-chat-template"     → `chat_template_kwargs.enable_thinking`
+// Some models reason ALWAYS (no off switch: deepseek-v4*, seed-2-0-*, glm-4-7,
+// qwen3.6-27b, gemma-4, MiniMax) — still reasoning:true, default format (harmless).
+
+// Models with NO thinking support (keep reasoning:false). Embeddings handled separately.
+const NON_REASONING = new Set([
+  "gpt-4o", "gpt-4o-mini", "gpt-4.1", "gpt-4.1-mini", "gpt-4.1-nano",
+]);
+
+// Per-model thinkingFormat override (probe-confirmed OFF lever). Absent → "openai".
+const THINKING_FORMAT = {
+  "glm-5": "qwen",
+  "glm-5.1": "qwen",
+  "glm-5-turbo": "qwen",
+  "qwen3.6-flash": "qwen",
+  "qwen3.7-max": "qwen",
+  "kimi-k2.6": "qwen",
+  "mimo-v2.5": "qwen-chat-template",
+  "mimo-v2.5-pro": "qwen-chat-template",
+};
+
 // Display-name overrides (acronym casing the algorithm can't infer).
 const NAME_OVERRIDES = {
   "claude-opus-4-6": "Claude Opus 4.6",
@@ -176,19 +207,11 @@ async function main() {
     const h = hubById.get(id);
     const isEmbedding = m.type === "embedding";
 
-    // Thinking-capable iff the proxy actually accepts reasoning_effort (model_hub
-    // supports_reasoning is unreliable — see deepseek-v3-2 / deepseek-v4-* / qwen3.6-plus).
-    // Pairs with `compat: { supportsReasoningEffort: true }` in sumopod.ts so pi emits the param.
-    const bareId = id.includes("/") ? id.slice(id.indexOf("/") + 1) : id;
-    const reasoningFallback =
-      provider === "anthropic" ||
-      /^gpt-5/.test(bareId) ||
-      ((provider === "gemini" || provider === "google") && /gemini-(2\.5|3)/.test(id));
-    const reasoning = isEmbedding
-      ? false
-      : h
-        ? Boolean(h.supported_openai_params?.includes("reasoning_effort"))
-        : reasoningFallback;
+    // reasoning: probe showed nearly all SumoPod chat models reason; only the
+    // GPT-4 class + embeddings don't. thinkingFormat (per THINKING_FORMAT) selects
+    // the upstream's control param; default omitted → OpenAI reasoning_effort.
+    const reasoning = !isEmbedding && !NON_REASONING.has(id);
+    const thinkingFormat = THINKING_FORMAT[id];
     const vision = isEmbedding
       ? false
       : h?.supports_vision ?? VISION_FALLBACK_PROVIDERS.has(provider);
@@ -208,6 +231,7 @@ async function main() {
         },
         contextWindow: m.contex_length || CTX_FALLBACK[id] || DEFAULT_CTX,
         maxTokens: isEmbedding ? 1 : MAXTOK_BY_PROVIDER[provider] ?? DEFAULT_MAXTOK,
+        ...(thinkingFormat ? { compat: { thinkingFormat } } : {}),
       },
     };
   });
@@ -259,7 +283,7 @@ function renderEntry(e) {
     input: ${input},
     cost: ${cost},
     contextWindow: ${e.contextWindow},
-    maxTokens: ${e.maxTokens},
+    maxTokens: ${e.maxTokens},${e.compat ? `\n    compat: { thinkingFormat: ${JSON.stringify(e.compat.thinkingFormat)} },` : ""}
   },`;
 }
 

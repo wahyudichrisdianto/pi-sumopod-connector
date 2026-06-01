@@ -318,11 +318,12 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "qwen3.6-flash",
     name: "Qwen 3.6 Flash (SumoPod) ·50% off until 2026-06-01",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.125, output: 0.75, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 991000,
     maxTokens: 8192,
+    compat: { thinkingFormat: "qwen" },
   },
   {
     id: "qwen3.6-plus",
@@ -336,11 +337,12 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "qwen3.7-max",
     name: "Qwen 3.7 Max (SumoPod) ·50% off until 2026-06-15",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 1.25, output: 3.75, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 991000,
     maxTokens: 8192,
+    compat: { thinkingFormat: "qwen" },
   },
 
   // ── Z.ai / GLM ──────────────────────────────────────────────────────────────
@@ -348,29 +350,32 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "glm-5",
     name: "GLM-5 (SumoPod) ·90% off",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.1, output: 0.32, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 200000,
     maxTokens: 4096,
+    compat: { thinkingFormat: "qwen" },
   },
   {
     id: "glm-5-turbo",
     name: "GLM-5 Turbo (SumoPod) ·90% off",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.1, output: 0.32, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 200000,
     maxTokens: 4096,
+    compat: { thinkingFormat: "qwen" },
   },
   {
     id: "glm-5.1",
     name: "GLM-5.1 (SumoPod) ·90% off",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.1, output: 0.32, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 200000,
     maxTokens: 4096,
+    compat: { thinkingFormat: "qwen" },
   },
 
   // ── Moonshot ────────────────────────────────────────────────────────────────
@@ -378,11 +383,12 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "kimi-k2.6",
     name: "Kimi K2.6 (SumoPod) ·90% off",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.08, output: 0.35, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 262144,
     maxTokens: 8192,
+    compat: { thinkingFormat: "qwen" },
   },
 
   // ── MiniMax ─────────────────────────────────────────────────────────────────
@@ -390,7 +396,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "MiniMax-M2.7-highspeed",
     name: "MiniMax M2.7 Highspeed (SumoPod) ·80% off",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.02, output: 0.06, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 204800,
@@ -399,7 +405,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "MiniMax-M3",
     name: "MiniMax M3 (SumoPod) ·50% off",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.3, output: 1.2, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 1000000,
@@ -411,20 +417,22 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "mimo-v2.5",
     name: "Mimo V2.5 (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.14, output: 0.28, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 1050000,
     maxTokens: 32768,
+    compat: { thinkingFormat: "qwen-chat-template" },
   },
   {
     id: "mimo-v2.5-pro",
     name: "Mimo V2.5 Pro (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.435, output: 0.87, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 1050000,
     maxTokens: 32768,
+    compat: { thinkingFormat: "qwen-chat-template" },
   },
 
   // ── BytePlus ────────────────────────────────────────────────────────────────
@@ -432,7 +440,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "deepseek-v3-2",
     name: "DeepSeek V3.2 (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.28, output: 0.42, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 96000,
@@ -441,7 +449,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "glm-4-7",
     name: "GLM-4.7 (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.6, output: 2.2, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 200000,
@@ -450,7 +458,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "seed-2-0-code",
     name: "Seed 2.0 Code (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.5, output: 3, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 256000,
@@ -459,7 +467,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "seed-2-0-lite",
     name: "Seed 2.0 Lite (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.25, output: 2, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 256000,
@@ -468,7 +476,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "seed-2-0-mini",
     name: "Seed 2.0 Mini (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.1, output: 0.4, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 256000,
@@ -477,7 +485,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "seed-2-0-pro",
     name: "Seed 2.0 Pro (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.5, output: 3, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 256000,
@@ -489,7 +497,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "gemma-4-31b-it",
     name: "Gemma 4 31B IT (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.12, output: 0.37, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 262144,
@@ -498,7 +506,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "qwen3.6-27b",
     name: "Qwen 3.6 27B (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.32, output: 3.2, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 262144,
