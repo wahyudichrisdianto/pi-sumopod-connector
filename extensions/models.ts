@@ -36,7 +36,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "claude-opus-4-8",
     name: "Claude Opus 4.8 (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text", "image"],
     cost: { input: 5, output: 25, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 1000000,
@@ -267,7 +267,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "gemini/gemini-3.1-flash-lite",
     name: "Gemini 3.1 Flash Lite (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text", "image"],
     cost: { input: 0.25, output: 1.5, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 1048576,
@@ -285,7 +285,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "gemini/gemini-3.5-flash",
     name: "Gemini 3.5 Flash (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text", "image"],
     cost: { input: 1.5, output: 9, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 1048576,
@@ -297,7 +297,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "deepseek-v4-flash",
     name: "DeepSeek V4 Flash (SumoPod)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.14, output: 0.28, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 1000000,
@@ -306,7 +306,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "deepseek-v4-pro",
     name: "DeepSeek V4 Pro (SumoPod) ·75% off",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.435, output: 0.87, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 1000000,
@@ -327,7 +327,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "qwen3.6-plus",
     name: "Qwen 3.6 Plus (SumoPod) ·50% off until 2026-06-01",
-    reasoning: false,
+    reasoning: true,
     input: ["text"],
     cost: { input: 0.25, output: 1.5, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 991000,
@@ -432,7 +432,7 @@ export const SUMOPOD_MODELS: ProviderModelConfig[] = [
   {
     id: "deepseek-v3-2",
     name: "DeepSeek V3.2 (SumoPod)",
-    reasoning: true,
+    reasoning: false,
     input: ["text"],
     cost: { input: 0.28, output: 0.42, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 96000,

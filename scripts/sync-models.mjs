@@ -176,7 +176,19 @@ async function main() {
     const h = hubById.get(id);
     const isEmbedding = m.type === "embedding";
 
-    const reasoning = isEmbedding ? false : Boolean(h?.supports_reasoning);
+    // Thinking-capable iff the proxy actually accepts reasoning_effort (model_hub
+    // supports_reasoning is unreliable — see deepseek-v3-2 / deepseek-v4-* / qwen3.6-plus).
+    // Pairs with `compat: { supportsReasoningEffort: true }` in sumopod.ts so pi emits the param.
+    const bareId = id.includes("/") ? id.slice(id.indexOf("/") + 1) : id;
+    const reasoningFallback =
+      provider === "anthropic" ||
+      /^gpt-5/.test(bareId) ||
+      ((provider === "gemini" || provider === "google") && /gemini-(2\.5|3)/.test(id));
+    const reasoning = isEmbedding
+      ? false
+      : h
+        ? Boolean(h.supported_openai_params?.includes("reasoning_effort"))
+        : reasoningFallback;
     const vision = isEmbedding
       ? false
       : h?.supports_vision ?? VISION_FALLBACK_PROVIDERS.has(provider);

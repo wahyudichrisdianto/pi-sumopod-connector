@@ -45,6 +45,7 @@ export default function (pi: ExtensionAPI): void {
         apiKey,
         authHeader: true,
         api: "openai-completions",
+        compat: { supportsReasoningEffort: true },
         models: SUMOPOD_MODELS,
       });
 
@@ -59,6 +60,7 @@ export default function (pi: ExtensionAPI): void {
     apiKey: "$SUMOPOD_API_KEY",
     authHeader: true,
     api: "openai-completions",
+    compat: { supportsReasoningEffort: true },
     models: SUMOPOD_MODELS,
   });
 }

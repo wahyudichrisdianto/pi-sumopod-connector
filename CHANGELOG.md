@@ -4,6 +4,17 @@ All notable changes to `pi-sumopod-connector` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.2.1] — 2026-06-01
+
+### Fixed
+- **Thinking level (`/thinking`) now works.** The provider was registered without `compat`, so pi-ai's
+  openai-completions client never emitted `reasoning_effort` — adjusting the thinking level had no effect on
+  any model. Added `compat: { supportsReasoningEffort: true }` to both `registerProvider` calls.
+- **Correct reasoning flags.** `reasoning` is now derived from the proxy's real capability
+  (`model_hub.supported_openai_params` includes `reasoning_effort`) instead of the unreliable
+  `supports_reasoning`. Effect: `deepseek-v4-pro`, `deepseek-v4-flash`, `qwen3.6-plus` gain adjustable
+  thinking; `deepseek-v3-2` (no proxy thinking param) no longer falsely advertises it.
+
 ## [1.0.0] — 2026-05-03
 
 ### Added
